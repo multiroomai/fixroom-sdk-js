@@ -224,10 +224,18 @@ Uploading source maps needs the key's separate upload token (`fxs_`).
 
 ## Install
 
-Not on npm. Every Fixroom serves the SDK it was built with at
-`<FIXROOM_PUBLIC_URL>/sdk/fixroom-sdk-<version>.tgz`, so an app installs it
-with one command (the project's Logs Monitoring tab → Setup guide shows them
-with the address filled in):
+From npm:
+
+```sh
+npm install @fixroom/sdk
+pnpm add @fixroom/sdk
+yarn add @fixroom/sdk
+bun add @fixroom/sdk
+```
+
+Or from your own Fixroom host, which serves the SDK it was built with at
+`<FIXROOM_PUBLIC_URL>/sdk/fixroom-sdk-<version>.tgz` (the project's Logs
+Monitoring tab → Setup guide shows these with the address filled in):
 
 ```sh
 npm install https://fixroom.example.com/sdk/fixroom-sdk-0.2.1.tgz
@@ -251,15 +259,12 @@ working.
 
 ### Releasing a version
 
-`npm run sdk:pack` (from the Fixroom checkout) builds every SDK into
-`api/internal/api/assets/sdk/`, and `fixroom-api` embeds every artifact
-there; `npm run build`, `npm run dev` and `deploy/deploy.sh` run it. Bump
-`version` in this package.json whenever the SDK changes: in a release build
-(`--strict`) the packer refuses to rebuild a version from changed sources,
-since apps that installed it would fail their integrity check. Keep the older
-tarballs in that folder so their lockfiles keep installing. The other
-languages' SDKs (`packages/sdk-python`, `sdk-php`, `sdk-rust`, `sdk-go`)
-follow the same contract, `proto/sdk.md`.
+Bump `version` in `package.json` and `SDK_VERSION` in `src/client.ts`
+together, then push a `v<version>` tag: the release workflow tests the
+package and publishes it to npm with provenance. A version never changes
+once released, since apps that installed it would fail their integrity
+check. `npm test` builds and runs the tests. The other languages' SDKs
+follow the same contract, [PROTOCOL.md](PROTOCOL.md).
 
 ## Wire format
 

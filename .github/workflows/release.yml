@@ -1,0 +1,59 @@
+name: Release
+
+# Push a tag v<version> (the version in the manifest) to release it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+# Actions are pinned to full commit SHAs, with the release they came from as a
+# comment; Dependabot proposes updates. Checkouts keep no credentials.
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: The tag names the manifest's version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::tag $TAG does not match version $version"; exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: SDK_VERSION matches
+        run: grep -q "SDK_VERSION = '$VERSION'" src/client.ts
+      - run: npm ci
+      - run: npm test
+      - name: Skip a version already on npm
+        id: published
+        run: |
+          if npm view "@fixroom/sdk@$VERSION" version >/dev/null 2>&1; then
+            echo "@fixroom/sdk@$VERSION is already on npm"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Trusted publishing needs npm 11.5.1 or later.
+      - if: steps.published.outputs.skip != 'true'
+        run: npm install -g npm@11
+      - if: steps.published.outputs.skip != 'true'
+        run: npm publish

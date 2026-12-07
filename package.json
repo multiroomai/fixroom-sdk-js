@@ -3,6 +3,19 @@
   "version": "0.2.1",
   "description": "Send logs and errors from browser and Node apps to a Fixroom project, with Express, Fastify, pino and winston integrations and source map upload. No OpenTelemetry needed.",
   "license": "MIT",
+  "author": "Going Macro SRL",
+  "homepage": "https://github.com/multiroomai/fixroom-sdk-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multiroomai/fixroom-sdk-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/multiroomai/fixroom-sdk-js/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "sideEffects": false,
   "type": "module",
   "main": "./dist/cjs/index.js",
