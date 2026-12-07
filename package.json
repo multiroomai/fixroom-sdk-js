@@ -1,0 +1,118 @@
+{
+  "name": "@fixroom/sdk",
+  "version": "0.2.1",
+  "description": "Send logs and errors from browser and Node apps to a Fixroom project, with Express, Fastify, pino and winston integrations and source map upload. No OpenTelemetry needed.",
+  "license": "MIT",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/esm/node.d.ts",
+        "default": "./dist/esm/node.js"
+      },
+      "require": {
+        "types": "./dist/cjs/node.d.ts",
+        "default": "./dist/cjs/node.js"
+      }
+    },
+    "./express": {
+      "import": {
+        "types": "./dist/esm/express.d.ts",
+        "default": "./dist/esm/express.js"
+      },
+      "require": {
+        "types": "./dist/cjs/express.d.ts",
+        "default": "./dist/cjs/express.js"
+      }
+    },
+    "./fastify": {
+      "import": {
+        "types": "./dist/esm/fastify.d.ts",
+        "default": "./dist/esm/fastify.js"
+      },
+      "require": {
+        "types": "./dist/cjs/fastify.d.ts",
+        "default": "./dist/cjs/fastify.js"
+      }
+    },
+    "./pino": {
+      "import": {
+        "types": "./dist/esm/pino.d.ts",
+        "default": "./dist/esm/pino.js"
+      },
+      "require": {
+        "types": "./dist/cjs/pino.d.ts",
+        "default": "./dist/cjs/pino.js"
+      }
+    },
+    "./winston": {
+      "import": {
+        "types": "./dist/esm/winston.d.ts",
+        "default": "./dist/esm/winston.js"
+      },
+      "require": {
+        "types": "./dist/cjs/winston.d.ts",
+        "default": "./dist/cjs/winston.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "node": [
+        "./dist/esm/node.d.ts"
+      ],
+      "express": [
+        "./dist/esm/express.d.ts"
+      ],
+      "fastify": [
+        "./dist/esm/fastify.d.ts"
+      ],
+      "pino": [
+        "./dist/esm/pino.d.ts"
+      ],
+      "winston": [
+        "./dist/esm/winston.d.ts"
+      ]
+    }
+  },
+  "bin": {
+    "fixroom-sourcemaps": "./bin/fixroom-sourcemaps.mjs"
+  },
+  "files": [
+    "dist/esm",
+    "dist/cjs",
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node dist/test/test/client.test.js && node dist/test/test/integrations.test.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "express": "^5.1.0",
+    "fastify": "^5.6.0",
+    "pino": "^10.0.0",
+    "typescript": "^5.6.0",
+    "winston": "^3.17.0"
+  }
+}
