@@ -104,7 +104,7 @@
     }
   },
   "bin": {
-    "fixroom-sourcemaps": "./bin/fixroom-sourcemaps.mjs"
+    "fixroom-sourcemaps": "bin/fixroom-sourcemaps.mjs"
   },
   "files": [
     "dist/esm",
