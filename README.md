@@ -238,18 +238,30 @@ Or from your own Fixroom host, which serves the SDK it was built with at
 Monitoring tab → Setup guide shows these with the address filled in):
 
 ```sh
-npm install https://fixroom.example.com/sdk/fixroom-sdk-0.2.1.tgz
-pnpm add https://fixroom.example.com/sdk/fixroom-sdk-0.2.1.tgz
-yarn add @fixroom/sdk@https://fixroom.example.com/sdk/fixroom-sdk-0.2.1.tgz
-bun add https://fixroom.example.com/sdk/fixroom-sdk-0.2.1.tgz
+npm install --allow-remote=root @fixroom/sdk@https://fixroom.example.com/sdk/fixroom-sdk-<version>.tgz
+pnpm add https://fixroom.example.com/sdk/fixroom-sdk-<version>.tgz
+yarn add @fixroom/sdk@https://fixroom.example.com/sdk/fixroom-sdk-<version>.tgz
+bun add https://fixroom.example.com/sdk/fixroom-sdk-<version>.tgz
 ```
+
+With npm, also commit this line in the `.npmrc` beside your `package.json`
+(in a monorepo, the one at the root):
+
+```ini
+allow-remote=root
+```
+
+npm 12 refuses packages from a URL by default: the flag allows that one
+install, and `npm ci` or `npm install` in a fresh checkout reads the line.
+pnpm, yarn and bun need neither.
 
 moon has no install command of its own: in the project's folder, add the
 dependency and moon installs it with the workspace's package manager before
-the project's next task.
+the project's next task. If that is npm, the workspace root's `.npmrc` needs
+the `allow-remote=root` line too.
 
 ```sh
-npm pkg set "dependencies.@fixroom/sdk=https://fixroom.example.com/sdk/fixroom-sdk-0.2.1.tgz"
+npm pkg set "dependencies.@fixroom/sdk=https://fixroom.example.com/sdk/fixroom-sdk-<version>.tgz"
 ```
 
 `GET /api/sdk/v1/package` says which version a host serves, its address and

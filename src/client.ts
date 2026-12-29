@@ -3,7 +3,7 @@ import { formatArguments, describeError, normalize, prepareAttributes } from './
 import { LEVELS, type Attributes, type ExceptionInfo, type Feedback, type FeedbackResult, type FixroomOptions, type Level, type LogEvent, type User } from './types.js'
 
 export const SDK_NAME = 'fixroom-js'
-export const SDK_VERSION = '0.2.1'
+export const SDK_VERSION = '0.2.2'
 
 /** A beacon body over this is refused by browsers (64 KiB across the page). */
 const BEACON_LIMIT = 60_000

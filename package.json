@@ -1,6 +1,6 @@
 {
   "name": "@fixroom/sdk",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Send logs and errors from browser and Node apps to a Fixroom project, with Express, Fastify, pino and winston integrations and source map upload. No OpenTelemetry needed.",
   "license": "MIT",
   "author": "Going Macro SRL",
